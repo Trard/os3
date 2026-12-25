@@ -118,11 +118,6 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Ограничение числа потоков слишком велико для этой платформы.\n");
         return EXIT_FAILURE;
     }
-    if (requested_threads > SIZE_MAX / sizeof(pthread_t) ||
-        requested_threads > SIZE_MAX / sizeof(WorkerArguments)) {
-        fprintf(stderr, "Запрошенное ограничение числа потоков слишком велико.\n");
-        return EXIT_FAILURE;
-    }
 
     const size_t thread_count = (size_t)(requested_threads < rounds ? requested_threads : rounds);
     pthread_t *threads = calloc(thread_count, sizeof(*threads));
